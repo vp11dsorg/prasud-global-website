@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Prasud logo">
+<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#00A86B"/><stop offset="1" stop-color="#0E7C7B"/></linearGradient></defs>
+<path d="M28 108 V22 Q28 12 40 12 H66 a30 30 0 0 1 0 60 H40" fill="none" stroke="url(#pg)" stroke-width="11" stroke-linecap="round"/>
+<circle cx="66" cy="42" r="19" fill="none" stroke="url(#pg)" stroke-width="5"/>
+<path d="M66 23 V61 M49 42 H83" fill="none" stroke="#0C3B2E" stroke-width="2.5" opacity=".55"/>
+<circle cx="28" cy="108" r="7" fill="#C6F24E" stroke="#0C3B2E" stroke-width="3"/>
+<circle cx="102" cy="18" r="6" fill="#C6F24E" stroke="#0C3B2E" stroke-width="3"/>
+<path d="M96 30 A52 52 0 0 1 108 62" fill="none" stroke="#00A86B" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>
