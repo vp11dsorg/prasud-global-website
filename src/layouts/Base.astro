@@ -4,6 +4,10 @@ const base = import.meta.env.BASE_URL;
 const url = `https://vp11dsorg.github.io${base}${path}`;
 const t = title || "Prasud Global Technology & Consulting Services India";
 const d = desc || "Prasud builds software, runs cloud platforms, and delivers data and AI solutions for businesses in India.";
+const nav = [
+ ["/services/","Services"],["/work/","Work"],["/process/","Process"],["/about/","About"],["/careers/","Careers"],["/contact/","Contact"],
+];
+const isOn = (h) => path === h || (h !== "/" && path && path.startsWith(h));
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,18 +23,23 @@ const d = desc || "Prasud builds software, runs cloud platforms, and delivers da
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href={`${base}/styles/global.css`}>
 </head><body>
-<header class="site"><div class="wrap nav">
-<a class="brand" href={`${base}/`}><img src={`${base}/images/logo.svg`} alt="Prasud logo — a P globe with tech nodes" height="40">Prasud</a>
-<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-<nav id="mainNav">
-<a href={`${base}/services/`}>Services</a><a href={`${base}/work/`}>Work</a><a href={`${base}/process/`}>Process</a><a href={`${base}/about/`}>About</a><a href={`${base}/careers/`}>Careers</a><a class="btn" href={`${base}/contact/`} style="padding:10px 20px">Contact us</a>
-</nav></div></header>
+<div class="topbar"><div class="wrap"><span>India · IST business hours</span><a href="https://www.linkedin.com/shareArticle?mini=true&url=https://vp11dsorg.github.io/prasud-global-website/">LinkedIn ↗</a></div></div>
+<header><div class="masthead"><div class="wrap">
+<a class="brand" href={`${base}/`}><img src={`${base}/images/logo.svg`} alt="Prasud logo — a P globe with tech nodes" height="44">Prasud</a>
+<a class="talk" href={`${base}/contact/`}>Talk to us →</a>
+</div></div>
+<nav class="mainnav" aria-label="Main"><div class="wrap">
+{nav.map(([h,l]) => <a href={`${base}${h.slice(0,-1)}/`} class={isOn(h) ? "on" : ""}>{l}</a>)}
+</div></nav></header>
 <main><slot /></main>
-<footer><div class="wrap"><div class="foot">
-<div><h4>Prasud</h4><p style="color:#A9C6B8">Global Technology &amp; Consulting. Software, cloud, data and AI for businesses in India.</p><p style="color:#A9C6B8">India · IST business hours</p></div>
-<div><h4>Services</h4><a href={`${base}/services/product-engineering/`}>Product Engineering</a><a href={`${base}/services/cloud-platforms/`}>Cloud &amp; Platforms</a><a href={`${base}/services/data-ai/`}>Data &amp; AI</a><a href={`${base}/services/cyber-defence/`}>Cyber Defence</a></div>
+<footer><div class="wrap">
+<div class="top">
+<div style="max-width:420px"><h4>Prasud</h4><p>Global Technology &amp; Consulting. Software, cloud, data and AI for businesses in India.</p><p>India · IST business hours</p></div>
+<div class="footlinks">
+<div><h4>What we do</h4><a href={`${base}/services/product-engineering/`}>Product Engineering</a><a href={`${base}/services/cloud-platforms/`}>Cloud &amp; Platforms</a><a href={`${base}/services/data-ai/`}>Data &amp; AI</a><a href={`${base}/services/cyber-defence/`}>Cyber Defence</a></div>
 <div><h4>Company</h4><a href={`${base}/about/`}>About</a><a href={`${base}/process/`}>Process</a><a href={`${base}/work/`}>Work</a><a href={`${base}/careers/`}>Careers</a><a href={`${base}/contact/`}>Contact us</a></div>
 <div><h4>Follow</h4><a href="https://www.linkedin.com/shareArticle?mini=true&url=https://vp11dsorg.github.io/prasud-global-website/">LinkedIn</a><p style="font-size:13px">No social profile yet — this button shares the page on LinkedIn.</p></div>
-</div><p style="margin-top:32px;font-size:13px;color:#7FA08F">© 2026 Prasud Global Technology &amp; Consulting. All rights reserved.</p></div></footer>
-<script src={`${base}/js/site.js`}></script>
+</div></div>
+<p style="margin-top:32px;font-size:13px">© 2026 Prasud Global Technology &amp; Consulting. All rights reserved.</p>
+</div></footer>
 </body></html>
