@@ -1,0 +1,26 @@
+---
+import Demo from "../../layouts/Demo.astro";
+import { DEMOS } from "../../data/demos";
+const d = DEMOS.find(x => x.slug === "kaveri-clinic");
+const base = import.meta.env.BASE_URL;
+---
+<Demo demo={d} base={base}>
+<style>
+.demo-hero{background:#0F766E;color:#fff;padding:64px 0}
+.demo-hero h1{color:#fff}.demo-hero p{color:#FDE68A}
+.demo-sec{padding:56px 0}.demo-card{border:1px solid #E5E7EB;border-radius:16px;padding:22px;background:#fff}
+.demo-btn{display:inline-block;background:#14B8A6;color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none}
+</style>
+<section class="demo-hero"><div class="wrap"><div class="label" style="color:#F0FDF9">Clinic website demo</div>
+<h1>Kaveri Clinic</h1><p>A neighbourhood clinic in Bengaluru, with bookings that just work.</p>
+<p><a class="demo-btn" href="#visit">Visit the demo →</a></p></div></section>
+<section class="demo-sec" id="visit"><div class="wrap">
+<h2>What this demo shows</h2><p>A simple website for a local clinic: doctors, timings, services, and an appointment form patients can fill in a minute. Built as an example of a service business website that answers the only question a patient has — when can I be seen?</p>
+<div class="grid3">
+<div class="demo-card"><h3>Browse</h3><p>See the full range, with clear prices and honest descriptions.</p></div>
+<div class="demo-card"><h3>Choose</h3><p>Pick what fits, with the details you need to decide.</p></div>
+<div class="demo-card"><h3>Book / Buy</h3><p>Finish in a minute, with payment or booking that just works.</p></div>
+</div>
+<p style="margin-top:28px"><a class="demo-btn" href={`${base}/contact/`}>Want one like this? Talk to Prasud →</a></p>
+</div></section>
+</Demo>
