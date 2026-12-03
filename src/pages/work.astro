@@ -6,11 +6,13 @@ const base = import.meta.env.BASE_URL;
 <Base title="Example Work — Prasud Global Technology & Consulting" desc="Two example websites built by Prasud: an online jewellery store and a clinic website. Click through them like a real customer." path="/work/">
 <section><div class="wrap">
 <div class="breadcrumb"><a href={`${base}/`}>Home</a> / Work</div>
-<div class="label">Example work</div><h1>See what a finished project looks like</h1>
-<p class="lead">These are example websites, not client projects. Click through each one like a real customer would — and use the green bar at the top to come back here.</p>
-<div class="grid2" style="margin-top:32px">
-{DEMOS.map(d => (<div class="card"><span class="tag">{d.kind}</span><h3>{d.name}</h3><p>{d.tag}</p><p>{d.body}</p><a href={`${base}/work/${d.slug}/`}>Open the demo →</a></div>))}
-</div>
+<p class="kicker">Example work</p><h1>See what a finished project looks like</h1>
+<p class="lead">These are example websites, not client projects. Click through each one like a real customer would — and use the lime bar at the top to come back here.</p>
+{DEMOS.map((d,i) => (
+<div class={`splitrow${i===1 ? " rev" : ""}`}>
+<div><p class="kicker">{d.kind}</p><h3>{d.name}</h3><p>{d.tag}</p><p>{d.body}</p><p><a class="textlink" href={`${base}/work/${d.slug}/`}>Open the demo →</a></p></div>
+<div class={`block${i===1 ? " alt" : ""}`}><h3>{d.name}</h3><p>{d.tag}</p></div>
+</div>))}
 <p class="notice" style="margin-top:28px">Example scope — a typical project of this type, not a named client project.</p>
 </div></section>
 </Base>
