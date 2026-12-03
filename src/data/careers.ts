@@ -33,7 +33,7 @@ export const CAREERS = [
   "nice": [
    "ERP or CRM implementation experience",
    "Data modelling or workflow automation",
-   "Experience with Indian SMB clients"
+   "Experience with small and mid-size business clients"
   ]
  },
  {
@@ -52,7 +52,7 @@ export const CAREERS = [
   "nice": [
    "Data warehousing or lakehouse experience",
    "dbt or data catalog tools",
-   "Experience with large Indian retail or finance data"
+   "Experience with large retail or finance data"
   ]
  },
  {
@@ -88,7 +88,7 @@ export const CAREERS = [
   "nice": [
    "Full-stack experience with React and Node.js",
    "Automated testing and CI/CD",
-   "Experience shipping to Indian users at scale"
+   "Experience shipping to users at scale"
   ]
  },
  {
@@ -96,7 +96,7 @@ export const CAREERS = [
   "title": "Frontend Experience Engineer",
   "official": "Web developers and programmers",
   "stack": "HTML5 \u00b7 CSS3 \u00b7 JavaScript / TypeScript \u00b7 React / Next.js \u00b7 APIs",
-  "overview": "Build fast, accessible web experiences that Indian users love on any phone. You will turn designs into working pages and keep them fast.",
+  "overview": "Build fast, accessible web experiences that users love on any phone. You will turn designs into working pages and keep them fast.",
   "must": [
    "Build responsive web applications and integrate APIs",
    "Run performance, accessibility, and security checks",
