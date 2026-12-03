@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { CAREERS } from "../data/careers";
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Careers at Prasud — Technology Jobs in India | Apply Now" desc="Open technology roles at Prasud in India: cyber defence, data, software, and web engineering. Apply through the form — only selected candidates are contacted." path="/careers/">
+<script src={`${base}/js/jquery-3.7.1.min.js`}></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<section><div class="wrap">
+<div class="breadcrumb"><a href={`${base}/`}>Home</a> / Careers</div>
+<div class="label">Careers</div><h1>Build technology with us</h1>
+<p class="lead">Six open roles in India. Real work from day one, in IST business hours. Only selected candidates will be contacted.</p>
+<input class="search" id="jobSearch" type="search" placeholder="Search roles or skills…" aria-label="Search roles">
+<div class="tabs" id="jobTabs">
+<button class="on" data-filter="all">All roles</button><button data-filter="Security">Security</button><button data-filter="Systems">Systems</button><button data-filter="Data">Data</button><button data-filter="Software">Software</button><button data-filter="Web">Web</button>
+</div>
+<div class="grid2" id="jobCards">
+{CAREERS.map((c,i) => (<div class="card job-card" data-cat={["Security","Systems","Data","Software","Software","Web"][i]} data-title={`${c.title} ${c.official} ${c.stack}`}><span class="tag">{c.official}</span><h3>{c.title}</h3><p>{c.stack}</p><p>{c.overview}</p><button class="btn ghost" style="padding:10px 20px;cursor:pointer" data-role={c.slug}>View role →</button></div>))}
+</div>
+<div id="jobDetail" style="margin-top:28px"></div>
+<div class="card" style="margin-top:28px" id="applyBox">
+<h2>Apply</h2><p>Only selected candidates will be contacted.</p>
+<form id="applyForm" method="post" action="https://formspree.io/f/SAMPLE_FORM_ID">
+<label for="aname">Full name</label><input id="aname" name="name" required maxlength="100">
+<label for="aemail">Email</label><input id="aemail" name="email" type="email" required maxlength="120">
+<label for="arole">Role</label><select id="arole" name="role">{CAREERS.map(c => <option value={c.slug}>{c.title}</option>)}</select>
+<label for="alink">LinkedIn or resume link</label><input id="alink" name="link" type="url" maxlength="300" placeholder="https://">
+<label for="amsg">Why this role? (optional)</label><textarea id="amsg" name="message" rows="4" maxlength="2000"></textarea>
+<input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+<button class="btn" type="submit">Send application →</button>
+<p id="formNote" style="font-size:14px;margin-top:12px">Your application is sent securely through the form.</p>
+</form></div>
+</div></section>
+<script src={`${base}/js/careers.js`}></script>
+</Base>
