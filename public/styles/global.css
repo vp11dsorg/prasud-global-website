@@ -1,4 +1,4 @@
-/* Prasud v3 — Noida style (Plutinos / OGEN pattern: plain, local, review-led).
+/* Prasud v3 — plain, review-led design (numbered services, stages with deliverables).
    SINGLE SOURCE OF TRUTH: this file, public/styles/global.css, is what the
    layouts link to (/styles/global.css). There is no second copy in src/ —
    the old src/styles/global.css duplicate was deleted so the two can never
