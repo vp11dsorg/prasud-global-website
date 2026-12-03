@@ -109,31 +109,41 @@ const CAREERS = [
    "Web performance optimisation"
   ]
  }
-];
+]
+
 $(function(){
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function showDetail(slug){
-    const c = CAREERS.find(x=>x.slug===slug); if(!c) return;
-    $('#jobDetail').html('<div class="card"><span class="tag">'+c.official+'</span><h2>'+c.title+'</h2><p>'+c.overview+'</p><p><b>Main stack:</b> '+c.stack+'</p><h3>Must-have</h3><ul class="check">'+c.must.map(m=>'<li>'+m+'</li>').join('')+'</ul><h3>Nice-to-have</h3><ul class="check">'+c.nice.map(m=>'<li>'+m+'</li>').join('')+'</ul><p><b>Only selected candidates will be contacted.</b></p><button class="btn" id="applyBtn">Apply for this role →</button></div>');
+    var c = CAREERS.find(function(x){ return x.slug===slug; }); if(!c) return;
+    var html = '<p class="kicker">'+esc(c.official)+'</p><h2>'+esc(c.title)+'</h2>'
+      + '<p>'+esc(c.overview)+'</p>'
+      + '<p><b>Main stack:</b> '+esc(c.stack)+'</p>'
+      + '<h3>Must-have</h3><ol class="num">'+c.must.map(function(m){ return '<li>'+esc(m)+'</li>'; }).join('')+'</ol>'
+      + '<h3>Nice-to-have</h3><ul class="plain">'+c.nice.map(function(m){ return '<li>'+esc(m)+'</li>'; }).join('')+'</ul>'
+      + '<p><b>Only selected candidates will be contacted.</b></p>'
+      + '<p><a class="btn" href="#applyForm" data-apply="'+esc(c.slug)+'">Apply for this role</a></p>';
+    $('#jobDetail').html(html);
     $('#arole').val(c.slug);
-    $('#applyBtn').on('click',()=>{document.getElementById('applyBox').scrollIntoView({behavior:'smooth'});});
-    $('#jobDetail')[0].scrollIntoView({behavior:'smooth',block:'start'});
+    $('#jobList button').removeClass('on');
+    $('#jobList button[data-role="'+slug+'"]').addClass('on');
   }
-  $('[data-role]').on('click',function(){showDetail($(this).data('role'));});
-  $('#jobTabs button').on('click',function(){
-    $('#jobTabs button').removeClass('on'); $(this).addClass('on');
-    const f=$(this).data('filter'); filterJobs(f, $('#jobSearch').val());
-  });
-  $('#jobSearch').on('input',function(){filterJobs($('#jobTabs button.on').data('filter'), $(this).val());});
-  function filterJobs(f,q){
-    q=(q||'').toLowerCase();
-    $('.job-card').each(function(){
-      const okCat = f==='all' || $(this).data('cat')===f;
-      const okQ = !q || $(this).data('title').toLowerCase().includes(q);
+  window.CAREERS_SHOW = showDetail;
+  $('#jobList button').on('click', function(){ showDetail($(this).data('role')); });
+  function filterJobs(){
+    var f = $('#jobFilter').val(), q = ($('#jobSearch').val()||'').toLowerCase();
+    $('#jobList button').each(function(){
+      var okCat = f==='all' || $(this).data('cat')===f;
+      var okQ = !q || ($(this).data('title')||'').toLowerCase().indexOf(q) !== -1;
       $(this).toggle(okCat && okQ);
     });
   }
-  $('#applyForm').on('submit',function(e){
-    if(this.action.includes('SAMPLE_FORM_ID')){e.preventDefault();
-      $('#formNote').text('Sample mode — this was NOT sent. The real form endpoint is not set up yet.');}
+  $('#jobFilter').on('change', filterJobs);
+  $('#jobSearch').on('input', filterJobs);
+  $('#applyForm').on('submit', function(e){
+    if(this.action.indexOf('SAMPLE_FORM_ID') !== -1){ e.preventDefault();
+      $('#formNote').text('Sample mode — this was NOT sent. The real form endpoint is not set up yet.'); }
   });
+  // Show the first role on load.
+  var first = $('#jobList button:visible').first();
+  if(first.length) showDetail(first.data('role'));
 });
