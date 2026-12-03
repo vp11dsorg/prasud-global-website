@@ -6,11 +6,11 @@ const { s } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const others = SERVICES.filter(x => x.slug !== s.slug).slice(0,3);
 ---
-<Base title={s.slug === 'cloud-platforms' ? `${s.title} | Prasud Technology India` : `${s.title} | Prasud Technology & Consulting India`} desc={s.tag} path={`/services/${s.slug}/`}>
+<Base title={s.slug === 'cloud-platforms' ? `${s.title} | Prasud Technology & Consulting` : `${s.title} | Prasud Technology & Consulting`} desc={s.tag} path={`/services/${s.slug}/`}>
 <section><div class="wrap">
 <div class="breadcrumb"><a href={`${base}/services/`}>← All services</a></div>
 <p class="kicker">{s.group} · Service</p><h1>{s.title}</h1>
-<p class="lead">{s.tag}</p><p>{s.plain}</p>
+<p class="lead">{s.tag}</p><p class="bestfor"><b>Best for:</b> {s.who[0]}</p><p>{s.plain}</p>
 <p><b>Tech we use:</b> {s.tech}</p>
 <h2 style="margin-top:40px">Who this is for</h2>
 <ul class="plain">{s.who.map(w => <li>{w}</li>)}</ul>
