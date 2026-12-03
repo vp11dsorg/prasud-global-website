@@ -1,0 +1,13 @@
+---
+const { demo, base } = Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{demo.name} — Demo Website | Prasud Global Consulting</title><meta name="description" content={demo.tag}>
+<link rel="canonical" href={`https://vp11dsorg.github.io${base}/work/${demo.slug}/`}>
+<meta property="og:type" content="website"><meta property="og:title" content="Prasud Global Technology & Consulting"><meta property="og:description" content={demo.tag}><meta property="og:image" content={`https://vp11dsorg.github.io${base}/images/og.png`}>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Prasud Global Technology & Consulting"><meta name="twitter:description" content={demo.tag}><meta name="twitter:image" content={`https://vp11dsorg.github.io${base}/images/og.png`}>
+<link rel="stylesheet" href={`${base}/styles/global.css`}></head><body>
+<div class="backbar"><div class="wrap"><span>Prasud demo — this is an example website, not a real business.</span><span><a href={`${base}/`}>← Back to Prasud</a> · <a href={`${base}/work/`}>See our work →</a></span></div></div>
+<main><slot /></main>
+<footer><div class="wrap"><p style="color:#A9C6B8">This is a demo website built by Prasud as an example. <a href={`${base}/`}>Back to Prasud →</a></p></div></footer>
+</body></html>
