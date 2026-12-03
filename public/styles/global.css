@@ -1,12 +1,17 @@
-/* Prasud v2 — "Ledger" system. Deliberately unlike iv8: no cards, no pill
-   buttons, no sticky header, no dark hero, no accordion FAQ, no 3-col grids.
-   Square corners, numbered lists, rules, a lime ticker, a vertical timeline. */
+/* Prasud v3 — Noida style (Plutinos / OGEN pattern: plain, local, review-led).
+   SINGLE SOURCE OF TRUTH: this file, public/styles/global.css, is what the
+   layouts link to (/styles/global.css). There is no second copy in src/ —
+   the old src/styles/global.css duplicate was deleted so the two can never
+   drift apart again. Edit here only.
+   Square corners, numbered lists, rules, a wrapping ticker, stages with
+   "You get", problems + prevention. */
 :root{--green:#0C3B2E;--emerald:#00875A;--teal:#0E7C7B;--lime:#C6F24E;--palelime:#F4FBEA;--ink:#10201A;--muted:#4A5A52;--soft:#6B7A72;--line:#DCE8DF;--white:#fff;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);color:var(--ink);font-size:17px;line-height:1.62;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto}
 h1,h2,h3{line-height:1.05;margin:0 0 .5em;letter-spacing:-.02em;font-weight:800}
-h1{font-size:clamp(44px,7vw,72px)}
+h1{font-size:clamp(36px,6vw,68px)}
 h2{font-size:clamp(26px,3.2vw,32px)}
 h3{font-size:20px}
 p{margin:0 0 1em;color:var(--muted)}
@@ -19,18 +24,21 @@ section:first-of-type{border-top:0}
 .kicker::before{content:"";display:inline-block;width:10px;height:10px;background:var(--lime);margin-right:10px;vertical-align:baseline}
 .lead{font-size:19px;color:var(--muted);max-width:620px}
 mark.hl{background:var(--lime);color:var(--green);padding:0 6px}
+.bestfor{font-size:15px;color:var(--muted)}
+.bestfor b{color:var(--ink)}
 /* header: NOT sticky, two rows, no hamburger, nav is a scroll strip */
 .topbar{background:var(--lime);color:var(--green);font-size:14px;font-weight:700}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:8px 16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .topbar a{color:var(--green)}
 .masthead{padding:22px 0 0}
-.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:24px;color:var(--ink)}
 .brand img{height:44px;width:auto}
 .brand:link,.brand:visited{color:var(--ink)}.brand:hover{text-decoration:none}
 .masthead .talk{font-weight:700;font-size:15px}
 .mainnav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
-.mainnav .wrap{display:flex;gap:0;overflow-x:auto;padding-top:0;padding-bottom:0;scrollbar-width:none}
+.mainnav .wrap{display:flex;gap:0;overflow-x:auto;padding-top:0;padding-bottom:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mainnav .wrap::-webkit-scrollbar{display:none}
 .mainnav a{display:block;padding:14px 20px 14px 0;margin-right:20px;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .mainnav a:link,.mainnav a:visited{color:var(--ink)}
 .mainnav a:hover{color:var(--emerald);text-decoration:underline}
@@ -40,23 +48,28 @@ mark.hl{background:var(--lime);color:var(--green);padding:0 6px}
 .hero h1{max-width:900px}
 .hero p{font-size:20px;max-width:640px}
 .hero .actions{margin-top:28px;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
+.ticks{list-style:none;margin:24px 0 0;padding:0;display:flex;gap:8px 28px;flex-wrap:wrap}
+.ticks li{padding-left:26px;position:relative;font-weight:700;color:var(--ink);font-size:15px}
+.ticks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--emerald);font-weight:800}
 .btn{display:inline-block;background:var(--emerald);color:#fff;font-weight:800;padding:15px 26px;border-radius:0;text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .btn:link,.btn:visited{color:#fff}.btn:hover{background:var(--green);color:#fff;text-decoration:none}
 .textlink{font-weight:800;color:var(--ink)}
 .textlink:hover{color:var(--emerald)}
-.ticker{background:var(--green);color:#fff;padding:12px 0;overflow:hidden}
-.ticker .wrap{white-space:nowrap;font-weight:700;font-size:15px;letter-spacing:.04em}
+/* ticker: WRAPS — the old white-space:nowrap single line overflowed at 375px
+   and was clipped by overflow-x, so service names were cut off mid-word. */
+.ticker{background:var(--green);color:#fff;padding:12px 0}
+.ticker .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;font-size:15px;letter-spacing:.04em}
 .ticker b{color:var(--lime)}
 /* numbered index list — replaces all card grids / row lists */
 .numlist{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
-.numlist li{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.numlist li{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
 .numlist .n{font-size:15px;font-weight:800;color:var(--emerald)}
 .numlist h3{margin:0 0 4px}
 .numlist p{margin:0;font-size:15px}
 .numlist .go{font-weight:800;white-space:nowrap}
 /* split rows — work / demos, alternating, colour block, no cards */
 .splitrow{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-top:28px}
-.splitrow>div{padding:36px}
+.splitrow>div{padding:36px;min-width:0}
 .splitrow .block{background:var(--green);color:#fff;display:flex;flex-direction:column;justify-content:center}
 .splitrow .block.alt{background:var(--palelime);color:var(--ink)}
 .splitrow .block h3{color:#fff;font-size:28px}
@@ -64,11 +77,16 @@ mark.hl{background:var(--lime);color:var(--green);padding:0 6px}
 .splitrow .block p{color:#C9DDD2}
 .splitrow .block.alt p{color:var(--muted)}
 .splitrow.rev>div:first-child{order:2}
-.statstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);margin-top:28px}
-.statstrip div{padding:20px 20px 0 0;border-right:1px solid var(--line);margin-right:20px}
-.statstrip div:last-child{border-right:0;margin-right:0}
-.statstrip b{display:block;font-size:36px}
-.statstrip span{font-size:14px;color:var(--muted)}
+/* stages — OGEN pattern: numbered steps, each ending in a deliverable */
+.stages{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink);counter-reset:st}
+.stages li{padding:22px 0;border-bottom:1px solid var(--line)}
+.stages h3 span{color:var(--emerald);margin-right:10px}
+.stages p{margin:0 0 6px}
+.stages .get{margin:0;color:var(--ink);font-size:15px}
+/* problems — OGEN pattern: common problem + how we prevent it */
+.problems{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+.problems dt{font-weight:800;color:var(--ink);margin-bottom:4px}
+.problems dd{margin:0;color:var(--muted)}
 /* vertical timeline — process / service steps, no cards */
 .timeline{list-style:none;margin:28px 0 0;padding:0 0 0 28px;border-left:3px solid var(--lime);position:relative}
 .timeline li{padding:0 0 28px;position:relative}
@@ -108,12 +126,12 @@ ol.num li::before{content:counter(n,decimal-leading-zero);position:absolute;left
 ol.num li b{color:var(--ink)}
 /* careers: left rail list + right detail pane, select filter, no pill tabs */
 .jobwrap{display:grid;grid-template-columns:320px 1fr;gap:0;border:1px solid var(--ink);margin-top:28px}
-.joblist{border-right:1px solid var(--line);background:var(--palelime)}
+.joblist{border-right:1px solid var(--line);background:var(--palelime);min-width:0}
 .joblist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:inherit;cursor:pointer;color:var(--ink)}
 .joblist button b{display:block;font-size:17px}
 .joblist button span{font-size:13px;color:var(--muted)}
 .joblist button.on{background:var(--lime);font-weight:800}
-.jobdetail{padding:32px}
+.jobdetail{padding:32px;min-width:0}
 .jobdetail h2{margin-top:6px}
 .jobtools{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .jobtools select,.jobtools input{padding:11px 14px;border:1px solid var(--ink);border-radius:0;font:inherit;font-size:16px;background:#fff}
@@ -122,17 +140,31 @@ ol.num li b{color:var(--ink)}
 .backbar a{color:var(--green);font-weight:800}
 .backbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .split{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
-.split>div:first-child{border-right:1px solid var(--line);padding-right:48px}
+.split>div:first-child{border-right:1px solid var(--line);padding-right:48px;min-width:0}
+.split>div{min-width:0}
 @media(max-width:900px){
+ .mainnav .wrap{flex-wrap:wrap;overflow-x:visible}
+ .mainnav a{padding:10px 16px 10px 0;margin-right:16px}
  .splitrow{grid-template-columns:1fr}.splitrow.rev>div:first-child{order:0}
- .statstrip{grid-template-columns:1fr 1fr}
+ .splitrow>div{padding:24px}
+ .splitrow .block h3{font-size:24px}
+ .problems{grid-template-columns:1fr}
  .dl2{grid-template-columns:1fr}
  .jobwrap{grid-template-columns:1fr}.joblist{border-right:0;border-bottom:1px solid var(--line)}
+ .jobdetail{padding:20px}
  .split{grid-template-columns:1fr}.split>div:first-child{border-right:0;padding-right:0}
  .form2{grid-template-columns:1fr}
+ .formbox{padding:20px}
  .numlist li{grid-template-columns:44px 1fr}
  .numlist .go{display:none}
  section{padding:48px 0}
  .hero{padding:48px 0 40px}
+ .hero p{font-size:18px}
 }
-@media(max-width:560px){.statstrip{grid-template-columns:1fr}.masthead .talk{display:none}}
+@media(max-width:560px){
+ .masthead .talk{display:none}
+ .brand{font-size:22px}
+ .numlist li{grid-template-columns:1fr;gap:4px}
+ .numlist .n{font-size:13px}
+ .ticks{gap:6px 20px}
+}
