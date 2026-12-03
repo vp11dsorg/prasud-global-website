@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Contact Prasud — Global Technology & Consulting India" desc="Contact Prasud Global Technology & Consulting in India. Use the form — we reply within one business day, in IST hours." path="/contact/">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<section><div class="wrap">
+<div class="breadcrumb"><a href={`${base}/`}>Home</a> / Contact</div>
+<div class="label">Contact us</div><h1>Talk to us</h1>
+<p class="lead">Tell us what you need. We reply within one business day, in IST hours.</p>
+<div class="grid2" style="margin-top:28px">
+<div>
+<h2>Our offices</h2>
+<div class="card"><h3>Office 1</h3><p>Address to be added.</p></div>
+<div class="card" style="margin-top:14px"><h3>Office 2</h3><p>Address to be added.</p></div>
+<p style="margin-top:16px"><b>Location:</b> India · IST business hours</p>
+<p>Use the form to reach us. Your details go only to us, only for this enquiry. No file uploads.</p>
+</div>
+<div class="card">
+<h2>Send a message</h2>
+<form id="contactForm" method="post" action="https://formspree.io/f/SAMPLE_FORM_ID">
+<label for="cname">Full name</label><input id="cname" name="name" required maxlength="100">
+<label for="cemail">Email</label><input id="cemail" name="email" type="email" required maxlength="120">
+<label for="cservice">What do you need?</label>
+<select id="cservice" name="service"><option>Product Engineering</option><option>Cloud &amp; Platforms</option><option>Data &amp; AI</option><option>Cyber Defence</option><option>Digital Commerce</option><option>Talent &amp; Consulting</option><option>Something else</option></select>
+<label for="cmsg">Your message</label><textarea id="cmsg" name="message" rows="5" required maxlength="2000"></textarea>
+<input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+<button class="btn" type="submit">Send message →</button>
+<p id="cNote" style="font-size:14px;margin-top:12px">Your message is sent securely through the form.</p>
+</form></div>
+</div></div></section>
+<script>
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  if(this.action.includes('SAMPLE_FORM_ID')){e.preventDefault();document.getElementById('cNote').textContent='Sample mode — this was NOT sent. The real form endpoint is not set up yet.';}
+});
+</script>
+</Base>
