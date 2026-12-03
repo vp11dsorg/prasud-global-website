@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SERVICES } from "../../data/services";
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Services — Prasud Global Technology & Consulting India" desc="Product engineering, cloud platforms, data and AI, cyber defence, digital commerce, and talent consulting for businesses in India." path="/services/">
+<section><div class="wrap">
+<div class="breadcrumb"><a href={`${base}/`}>Home</a> / Services</div>
+<div class="label">Services</div><h1>What we do</h1>
+<p class="lead">Six services, grouped three ways: Build it, Run it, Grow with it.</p>
+<div class="rows" style="margin-top:32px">
+{SERVICES.map(s => (<div class="row"><div><span class="pill">{s.group}</span><h3 style="margin-top:10px">{s.title}</h3><p>{s.tag}</p><p>{s.plain}</p></div><a href={`${base}/services/${s.slug}/`}>View →</a></div>))}
+</div></div></section>
+<section class="dark"><div class="wrap" style="text-align:center"><h2>Not sure where to start?</h2><p style="max-width:520px;margin:0 auto 24px">Tell us the problem. We will tell you which service fits, and what it costs.</p><a class="btn" href={`${base}/contact/`}>Contact us →</a></div></section>
+</Base>
