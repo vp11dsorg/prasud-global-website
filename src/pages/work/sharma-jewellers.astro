@@ -6,21 +6,27 @@ const base = import.meta.env.BASE_URL;
 ---
 <Demo demo={d} base={base}>
 <style>
-.demo-hero{background:#7C2D12;color:#fff;padding:64px 0}
-.demo-hero h1{color:#fff}.demo-hero p{color:#FDE68A}
-.demo-sec{padding:56px 0}.demo-card{border:1px solid #E5E7EB;border-radius:16px;padding:22px;background:#fff}
-.demo-btn{display:inline-block;background:#B45309;color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none}
+.demo-hero{padding:64px 0;border-bottom:2px solid #7C2D12}
+.demo-hero h1{font-size:clamp(40px,6vw,64px)}
+.demo-strip{background:#7C2D12;color:#fff;padding:28px 0}
+.demo-strip h2{color:#fff}
 </style>
-<section class="demo-hero"><div class="wrap"><div class="label" style="color:#FEF3C7">Online store demo</div>
-<h1>Sharma Jewellers</h1><p>A family jewellery shop in Jaipur, now selling across India.</p>
-<p><a class="demo-btn" href="#visit">Visit the demo →</a></p></div></section>
-<section class="demo-sec" id="visit"><div class="wrap">
-<h2>What this demo shows</h2><p>A clean store for a family jeweller: gold and diamond collections, prices in rupees, UPI payment at checkout, and delivery across India. Built as an example of what a small Indian shop's own store can look like — no marketplace fees, no borrowed branding.</p>
-<div class="grid3">
-<div class="demo-card"><h3>Browse</h3><p>See the full range, with clear prices and honest descriptions.</p></div>
-<div class="demo-card"><h3>Choose</h3><p>Pick what fits, with the details you need to decide.</p></div>
-<div class="demo-card"><h3>Book / Buy</h3><p>Finish in a minute, with payment or booking that just works.</p></div>
-</div>
-<p style="margin-top:28px"><a class="demo-btn" href={`${base}/contact/`}>Want one like this? Talk to Prasud →</a></p>
+<div class="hero"><div class="wrap">
+<p class="kicker">Online store demo · Jaipur</p>
+<h1>Sharma Jewellers</h1>
+<p>A family jewellery shop in Jaipur, now selling across India.</p>
+<div class="actions"><a class="btn" href="#visit">Visit the demo</a><a class="textlink" href={`${base}/contact/`}>Want one like this? →</a></div>
+</div></div>
+<div class="demo-strip"><div class="wrap"><h2>Prices in rupees. UPI at checkout. Delivery across India.</h2></div></div>
+<section><div class="wrap" id="visit">
+<p class="kicker">What this demo shows</p>
+<h2>A clean store for a family jeweller.</h2>
+<p class="lead">Gold and diamond collections, prices in rupees, UPI payment at checkout, and delivery across India. Built as an example of what a small Indian shop's own store can look like — no marketplace fees, no borrowed branding.</p>
+<ol class="timeline">
+<li><h3>Browse</h3><p>See the full range, with clear prices and honest descriptions.</p></li>
+<li><h3>Choose</h3><p>Pick what fits, with the details you need to decide.</p></li>
+<li><h3>Buy</h3><p>Finish in a minute, with payment that just works.</p></li>
+</ol>
+<p style="margin-top:28px"><a class="btn" href={`${base}/contact/`}>Want one like this? Talk to Prasud</a></p>
 </div></section>
 </Demo>
