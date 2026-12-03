@@ -4,78 +4,97 @@ import { SERVICES } from "../data/services";
 import { DEMOS } from "../data/demos";
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Prasud Global Technology & Consulting Services India" desc="Prasud builds software, runs cloud platforms, and delivers data and AI solutions for businesses in India." path="/">
+<Base title="Prasud Global Technology & Consulting" desc="Prasud builds software, runs cloud platforms, and delivers data and AI solutions. Based in Noida — review the work with the people making it." path="/">
 <div class="hero"><div class="wrap">
-<p class="kicker">Software · Cloud · Data &amp; AI · India</p>
-<h1>Technology that works <mark class="hl">as hard as you do.</mark></h1>
-<p>Prasud builds the software, runs the cloud, and makes sense of the data for businesses across India — so your team spends time on customers, not on systems.</p>
-<div class="actions"><a class="btn" href={`${base}/contact/`}>Talk to us</a><a class="textlink" href={`${base}/services/`}>See what we do →</a></div>
+<p class="kicker">Website &amp; software company in Noida</p>
+<h1>Software that works, built by a team in Noida.</h1>
+<p>Prasud builds the software, runs the cloud, and makes sense of the data — so your team spends time on customers, not on systems.</p>
+<ul class="ticks">
+<li>In-person reviews in Noida</li>
+<li>Custom design, no reused themes</li>
+<li>Built mobile-first</li>
+<li>Written scope before work starts</li>
+</ul>
+<div class="actions"><a class="btn" href={`${base}/contact/`}>Book a meeting</a><a class="textlink" href={`${base}/services/`}>See what we do →</a></div>
 </div></div>
-<div class="ticker"><div class="wrap">Product Engineering <b>◆</b> Cloud &amp; Platforms <b>◆</b> Data &amp; AI <b>◆</b> Cyber Defence <b>◆</b> Digital Commerce <b>◆</b> Talent &amp; Consulting</div></div>
+<div class="ticker"><div class="wrap"><span>Product Engineering</span><b>◆</b><span>Cloud &amp; Platforms</span><b>◆</b><span>Data &amp; AI</span><b>◆</b><span>Cyber Defence</span><b>◆</b><span>Digital Commerce</span><b>◆</b><span>Talent &amp; Consulting</span></div></div>
 
 <section><div class="wrap">
-<p class="kicker">01 — Example work</p>
+<p class="kicker">01 — What we do</p>
+<h2>Six services, one team.</h2>
+<p class="lead">Pick one, or let us do all three: build it, run it, grow with it.</p>
+<ol class="numlist">
+{SERVICES.map((s,i) => (<li><span class="n">{String(i+1).padStart(2,"0")}</span><div><h3>{s.title}</h3><p>{s.group} — {s.tag}</p><p class="bestfor"><b>Best for:</b> {s.who[0]}</p></div><a class="go" href={`${base}/services/${s.slug}/`}>View →</a></li>))}
+</ol>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">02 — Example work</p>
 <h2>See what a finished project looks like.</h2>
 <p class="lead">Two example websites we built as demos — a store and a clinic. Click through them like a real customer would.</p>
 {DEMOS.map((d,i) => (
 <div class={`splitrow${i===1 ? " rev" : ""}`}>
 <div><p class="kicker">{d.kind}</p><h3>{d.name}</h3><p>{d.tag}</p><p>{d.body}</p><p><a class="textlink" href={`${base}/work/${d.slug}/`}>Open the demo →</a></p></div>
-<div class={`block${i===1 ? " alt" : ""}`}><h3>{i===0 ? "Sell across India" : "Bookings in a minute"}</h3><p>{i===0 ? "Prices in rupees, UPI at checkout, delivery across India." : "Services, timings, and a booking flow patients finish fast."}</p></div>
+<div class={`block${i===1 ? " alt" : ""}`}><h3>{i===0 ? "Your own store" : "Bookings in a minute"}</h3><p>{i===0 ? "Clear prices, payment at checkout, delivery sorted." : "Services, timings, and a booking flow patients finish fast."}</p></div>
 </div>))}
 </div></section>
 
 <section><div class="wrap">
-<p class="kicker">02 — Services</p>
-<h2>Build it. Run it. Grow with it.</h2>
-<p class="lead">Six services, grouped three ways. Pick one, or let us do all three.</p>
-<ol class="numlist">
-{SERVICES.map((s,i) => (<li><span class="n">{String(i+1).padStart(2,"0")}</span><div><h3>{s.title}</h3><p>{s.group} — {s.tag}</p></div><a class="go" href={`${base}/services/${s.slug}/`}>View →</a></li>))}
-</ol>
-</div></section>
-
-<section><div class="wrap">
-<p class="kicker">03 — Why Prasud</p>
-<h2>Software that works, in plain words.</h2>
-<div class="statstrip">
-<div><b>6</b><span>Service areas, one team</span></div>
-<div><b>IST</b><span>Business hours, India time</span></div>
-<div><b>3</b><span>Ways we help: Build, Run, Grow</span></div>
-<div><b>₹</b><span>Prices in rupees, quoted in writing</span></div>
-</div>
-<p style="margin-top:28px;max-width:640px">If it is slow, confusing, or breaks, it is not finished. We fix it until it works — and we explain it in plain words, no jargon in our plans, prices, or reports.</p>
+<p class="kicker">03 — Why a Noida team</p>
+<h2>Review the work with the people making it.</h2>
+<p class="lead">Your website should not be decided over a chat thread. Being based in Noida means you can sit down with the designer and the developer, get the content and approvals right the first time, and launch a site that works properly on a phone.</p>
+<ul class="plain">
+<li><b>One team, end to end.</b> Design, build, and the work after launch — no hand-offs between vendors, no lost context.</li>
+<li><b>Reviews in person or on video.</b> Meet in Noida, or over a call — with the people actually doing your work, not a sales contact relaying comments.</li>
+<li><b>Decisions written down.</b> One review meeting per stage, with what was agreed recorded before we move on.</li>
+</ul>
 </div></section>
 
 <section><div class="wrap">
 <p class="kicker">04 — How it works</p>
 <h2>From first call to live in weeks, not months.</h2>
-<ol class="timeline">
-<li><h3>Talk</h3><p>A 30-minute call in IST hours. Tell us the problem, not the technology.</p></li>
-<li><h3>Plan</h3><p>A written plan: what we will build, what it costs, and when it is live.</p></li>
-<li><h3>Build &amp; run</h3><p>Working software in sprints, then we run it and report every month.</p></li>
+<p class="lead">Five stages. Each one ends with something you can review and approve before we move on.</p>
+<ol class="stages">
+<li><h3><span>01</span> Talk</h3><p>A 30-minute call — in person in Noida, or on video. Tell us the problem, not the technology.</p><p class="get"><b>You get:</b> a written brief</p></li>
+<li><h3><span>02</span> Plan</h3><p>A written plan: what we will build, what it costs, and when it is live.</p><p class="get"><b>You get:</b> an approved plan and quote</p></li>
+<li><h3><span>03</span> Build</h3><p>Working software every two weeks, so you see progress and can change direction.</p><p class="get"><b>You get:</b> a working test site</p></li>
+<li><h3><span>04</span> Launch</h3><p>We test, launch, and watch. Your team gets training on the same day.</p><p class="get"><b>You get:</b> a live website</p></li>
+<li><h3><span>05</span> Run</h3><p>Monitoring, backups, and a monthly report. Small fixes included.</p><p class="get"><b>You get:</b> a trained team</p></li>
 </ol>
 <p><a class="textlink" href={`${base}/process/`}>Read the full process →</a></p>
 </div></section>
 
+<section><div class="wrap">
+<p class="kicker">05 — Why projects drag on</p>
+<h2>And how we prevent it.</h2>
+<p class="lead">Most projects do not fail on design. They slow down because content, feedback, and decisions have no clear owner.</p>
+<dl class="problems">
+<div><dt>Content arrives at the last minute</dt><dd>How we prevent it: a page-by-page content list on day one, with an owner and a date against each item.</dd></div>
+<div><dt>Feedback scattered across chats</dt><dd>How we prevent it: one review meeting per stage, in person or on a call, with decisions written down.</dd></div>
+<div><dt>Looks fine only on a big screen</dt><dd>How we prevent it: every page checked on real phones before you see it.</dd></div>
+</dl>
+</div></section>
+
 <div class="band"><div class="wrap">
-<div><h2 style="margin-bottom:6px">Build technology with us.</h2><p style="margin:0">Six open roles in India. Real work from day one.</p></div>
+<div><h2 style="margin-bottom:6px">Build technology with us.</h2><p style="margin:0">Six open roles. Real work from day one.</p></div>
 <a class="btn" href={`${base}/careers/`}>See open roles</a>
 </div></div>
 
 <section><div class="wrap">
-<p class="kicker">05 — Questions</p>
+<p class="kicker">06 — Questions</p>
 <h2>Quick answers.</h2>
 <dl class="dl2">
 <dt>How long does a project take?</dt><dd>Most take 8 to 16 weeks. A focused first version takes about 6 weeks.</dd>
 <dt>Who owns the code?</dt><dd>You do. The code, the accounts, and the data are in your name.</dd>
-<dt>Where are you based?</dt><dd>In India, working in IST business hours.</dd>
+<dt>Where are you based?</dt><dd>In Noida. Reviews happen in person here, or over a video call.</dd>
 <dt>How do we start?</dt><dd>One 30-minute call. Then a written plan with a price, before anything starts.</dd>
 </dl>
 </div></section>
 
 <section><div class="wrap">
-<p class="kicker">06 — Contact</p>
+<p class="kicker">07 — Contact</p>
 <h2>Ready to talk?</h2>
-<p class="lead">Tell us what you need. We reply within one business day, in IST hours.</p>
+<p class="lead">Tell us what you need. We reply within one business day.</p>
 <p><a class="btn" href={`${base}/contact/`}>Contact us</a></p>
 </div></section>
 </Base>
