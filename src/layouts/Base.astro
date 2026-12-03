@@ -2,8 +2,8 @@
 const { title, desc, path } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const url = `https://vp11dsorg.github.io${base}${path}`;
-const t = title || "Prasud Global Technology & Consulting Services India";
-const d = desc || "Prasud builds software, runs cloud platforms, and delivers data and AI solutions for businesses in India.";
+const t = title || "Prasud Global Technology & Consulting";
+const d = desc || "Prasud builds software, runs cloud platforms, and delivers data and AI solutions. Based in Noida.";
 const nav = [
  ["/services/","Services"],["/work/","Work"],["/process/","Process"],["/about/","About"],["/careers/","Careers"],["/contact/","Contact"],
 ];
@@ -23,7 +23,7 @@ const isOn = (h) => path === h || (h !== "/" && path && path.startsWith(h));
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href={`${base}/styles/global.css`}>
 </head><body>
-<div class="topbar"><div class="wrap"><span>India · IST business hours</span><a href="https://www.linkedin.com/shareArticle?mini=true&url=https://vp11dsorg.github.io/prasud-global-website/">LinkedIn ↗</a></div></div>
+<div class="topbar"><div class="wrap"><span>Noida · Book a meeting</span><a href="https://www.linkedin.com/shareArticle?mini=true&url=https://vp11dsorg.github.io/prasud-global-website/">LinkedIn ↗</a></div></div>
 <header><div class="masthead"><div class="wrap">
 <a class="brand" href={`${base}/`}><img src={`${base}/images/logo.svg`} alt="Prasud logo — a P globe with tech nodes" height="44">Prasud</a>
 <a class="talk" href={`${base}/contact/`}>Talk to us →</a>
@@ -34,7 +34,7 @@ const isOn = (h) => path === h || (h !== "/" && path && path.startsWith(h));
 <main><slot /></main>
 <footer><div class="wrap">
 <div class="top">
-<div style="max-width:420px"><h4>Prasud</h4><p>Global Technology &amp; Consulting. Software, cloud, data and AI for businesses in India.</p><p>India · IST business hours</p></div>
+<div style="max-width:420px"><h4>Prasud</h4><p>Global Technology &amp; Consulting. Software, cloud, data and AI, built by one team in Noida.</p><p>Based in Noida</p></div>
 <div class="footlinks">
 <div><h4>What we do</h4><a href={`${base}/services/product-engineering/`}>Product Engineering</a><a href={`${base}/services/cloud-platforms/`}>Cloud &amp; Platforms</a><a href={`${base}/services/data-ai/`}>Data &amp; AI</a><a href={`${base}/services/cyber-defence/`}>Cyber Defence</a></div>
 <div><h4>Company</h4><a href={`${base}/about/`}>About</a><a href={`${base}/process/`}>Process</a><a href={`${base}/work/`}>Work</a><a href={`${base}/careers/`}>Careers</a><a href={`${base}/contact/`}>Contact us</a></div>
