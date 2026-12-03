@@ -1,1 +1,1 @@
-document.getElementById('menuBtn')?.addEventListener('click',()=>{document.getElementById('mainNav').classList.toggle('open');});
+/* Prasud v2: no hamburger menu — the main nav is a horizontal scroll strip. Nothing to toggle. */
