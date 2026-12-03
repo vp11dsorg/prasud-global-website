@@ -1,0 +1,36 @@
+---
+const { title, desc, path } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const url = `https://vp11dsorg.github.io${base}${path}`;
+const t = title || "Prasud Global Technology & Consulting Services India";
+const d = desc || "Prasud builds software, runs cloud platforms, and delivers data and AI solutions for businesses in India.";
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title><meta name="description" content={d}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website"><meta property="og:title" content="Prasud Global Technology & Consulting">
+<meta property="og:description" content={d}><meta property="og:url" content={url}>
+<meta property="og:image" content={`https://vp11dsorg.github.io${base}/images/og.png`}>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Prasud Global Technology & Consulting">
+<meta name="twitter:description" content={d}><meta name="twitter:image" content={`https://vp11dsorg.github.io${base}/images/og.png`}>
+<link rel="icon" type="image/png" href={`${base}/images/favicon.png`}>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' code.jquery.com challenges.cloudflare.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self' https://formspree.io; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href={`${base}/styles/global.css`}>
+</head><body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href={`${base}/`}><img src={`${base}/images/logo.svg`} alt="Prasud logo — a P globe with tech nodes" height="40">Prasud</a>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav id="mainNav">
+<a href={`${base}/services/`}>Services</a><a href={`${base}/work/`}>Work</a><a href={`${base}/process/`}>Process</a><a href={`${base}/about/`}>About</a><a href={`${base}/careers/`}>Careers</a><a class="btn" href={`${base}/contact/`} style="padding:10px 20px">Contact us</a>
+</nav></div></header>
+<main><slot /></main>
+<footer><div class="wrap"><div class="foot">
+<div><h4>Prasud</h4><p style="color:#A9C6B8">Global Technology &amp; Consulting. Software, cloud, data and AI for businesses in India.</p><p style="color:#A9C6B8">India · IST business hours</p></div>
+<div><h4>Services</h4><a href={`${base}/services/product-engineering/`}>Product Engineering</a><a href={`${base}/services/cloud-platforms/`}>Cloud &amp; Platforms</a><a href={`${base}/services/data-ai/`}>Data &amp; AI</a><a href={`${base}/services/cyber-defence/`}>Cyber Defence</a></div>
+<div><h4>Company</h4><a href={`${base}/about/`}>About</a><a href={`${base}/process/`}>Process</a><a href={`${base}/work/`}>Work</a><a href={`${base}/careers/`}>Careers</a><a href={`${base}/contact/`}>Contact us</a></div>
+<div><h4>Follow</h4><a href="https://www.linkedin.com/shareArticle?mini=true&url=https://vp11dsorg.github.io/prasud-global-website/">LinkedIn</a><a href="https://twitter.com/intent/tweet?url=https://vp11dsorg.github.io/prasud-global-website/">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=https://vp11dsorg.github.io/prasud-global-website/">Facebook</a><p style="font-size:13px">No social profiles yet — these buttons share the page.</p></div>
+</div><p style="margin-top:32px;font-size:13px;color:#7FA08F">© 2026 Prasud Global Technology &amp; Consulting. All rights reserved.</p></div></footer>
+<script src={`${base}/js/site.js`}></script>
+</body></html>
