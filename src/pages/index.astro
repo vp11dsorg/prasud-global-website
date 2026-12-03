@@ -1,53 +1,81 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SERVICES } from "../data/services";
+import { DEMOS } from "../data/demos";
 const base = import.meta.env.BASE_URL;
 ---
 <Base title="Prasud Global Technology & Consulting Services India" desc="Prasud builds software, runs cloud platforms, and delivers data and AI solutions for businesses in India." path="/">
-<section class="hero"><div class="wrap">
-<div class="label" style="color:#C6F24E">Software · Cloud · Data & AI · India</div>
-<h1>Technology that works <em>as hard as you do.</em></h1>
+<div class="hero"><div class="wrap">
+<p class="kicker">Software · Cloud · Data &amp; AI · India</p>
+<h1>Technology that works <mark class="hl">as hard as you do.</mark></h1>
 <p>Prasud builds the software, runs the cloud, and makes sense of the data for businesses across India — so your team spends time on customers, not on systems.</p>
-<div class="cta"><a class="btn" href={`${base}/contact/`}>Talk to us →</a><a class="btn ghost" href={`${base}/services/`} style="background:transparent;color:#fff;border-color:#fff">See what we do</a></div>
-<div class="stats"><div><b>6</b><span>Service areas</span></div><div><b>IST</b><span>Business hours, India time</span></div><div><b>3</b><span>Ways we help: Build, Run, Grow</span></div></div>
-</div></section>
+<div class="actions"><a class="btn" href={`${base}/contact/`}>Talk to us</a><a class="textlink" href={`${base}/services/`}>See what we do →</a></div>
+</div></div>
+<div class="ticker"><div class="wrap">Product Engineering <b>◆</b> Cloud &amp; Platforms <b>◆</b> Data &amp; AI <b>◆</b> Cyber Defence <b>◆</b> Digital Commerce <b>◆</b> Talent &amp; Consulting</div></div>
+
 <section><div class="wrap">
-<div class="label">What we do</div><h2>Three ways we help. One team.</h2>
-<p class="lead">Build the product. Run the platform. Grow with data. Pick one, or let us do all three.</p>
-<div class="grid3" style="margin-top:32px">
-<div class="card"><span class="tag">Build</span><h3>Product Engineering</h3><p>Custom software, online stores, and internal tools — built for how Indian businesses actually work.</p><a href={`${base}/services/product-engineering/`}>Learn more →</a></div>
-<div class="card"><span class="tag">Run</span><h3>Cloud &amp; Platforms</h3><p>Your cloud on AWS or Azure, set up and run for you — monitored, backed up, and secure.</p><a href={`${base}/services/cloud-platforms/`}>Learn more →</a></div>
-<div class="card"><span class="tag">Grow</span><h3>Data &amp; AI</h3><p>Dashboards and practical AI tools that turn the data you already have into decisions.</p><a href={`${base}/services/data-ai/`}>Learn more →</a></div>
-</div></div></section>
-<section class="mint"><div class="wrap">
-<div class="label">All services</div><h2>Everything under one roof</h2>
-<div class="rows" style="margin-top:28px">
-{SERVICES.map(s => (<div class="row"><div><h3>{s.title}</h3><p>{s.tag}</p></div><a href={`${base}/services/${s.slug}/`}>View →</a></div>))}
-</div></div></section>
-<section><div class="wrap">
-<div class="label">How it works</div><h2>From first call to live in weeks, not months.</h2>
-<p class="lead">One short call. A clear plan with a price. Working software you can see early. Then we launch, and stay to run it.</p>
-<div class="grid3" style="margin-top:28px">
-<div class="card"><h3>1. Talk</h3><p>A 30-minute call in IST hours. Tell us the problem, not the technology.</p></div>
-<div class="card"><h3>2. Plan</h3><p>A written plan: what we will build, what it costs, and when it is live.</p></div>
-<div class="card"><h3>3. Build &amp; run</h3><p>Working software in sprints, then we run it and report every month.</p></div>
-</div>
-<p style="margin-top:28px"><a class="btn dark" href={`${base}/process/`}>See the process →</a></p>
-</div></section>
-<section class="mint"><div class="wrap">
-<div class="label">Example work</div><h2>See what a finished project looks like.</h2>
+<p class="kicker">01 — Example work</p>
+<h2>See what a finished project looks like.</h2>
 <p class="lead">Two example websites we built as demos — a store and a clinic. Click through them like a real customer would.</p>
-<div class="grid2" style="margin-top:28px">
-<div class="card"><span class="tag">Demo store</span><h3>Sharma Jewellers</h3><p>A family jewellery shop in Jaipur, selling across India with UPI at checkout.</p><a href={`${base}/work/sharma-jewellers/`}>Open the demo →</a></div>
-<div class="card"><span class="tag">Demo website</span><h3>Kaveri Clinic</h3><p>A neighbourhood clinic in Bengaluru, with bookings patients can finish in a minute.</p><a href={`${base}/work/kaveri-clinic/`}>Open the demo →</a></div>
-</div></div></section>
-<section><div class="wrap">
-<div class="label">Careers</div><h2>Build technology with us.</h2>
-<p class="lead">We are hiring engineers, analysts, and developers in India. Six roles, one team, real work from day one.</p>
-<p style="margin-top:20px"><a class="btn" href={`${base}/careers/`}>See open roles →</a></p>
+{DEMOS.map((d,i) => (
+<div class={`splitrow${i===1 ? " rev" : ""}`}>
+<div><p class="kicker">{d.kind}</p><h3>{d.name}</h3><p>{d.tag}</p><p>{d.body}</p><p><a class="textlink" href={`${base}/work/${d.slug}/`}>Open the demo →</a></p></div>
+<div class={`block${i===1 ? " alt" : ""}`}><h3>{i===0 ? "Sell across India" : "Bookings in a minute"}</h3><p>{i===0 ? "Prices in rupees, UPI at checkout, delivery across India." : "Services, timings, and a booking flow patients finish fast."}</p></div>
+</div>))}
 </div></section>
-<section class="dark"><div class="wrap" style="text-align:center">
-<h2>Ready to talk?</h2><p style="max-width:520px;margin:0 auto 24px">Tell us what you need. We reply within one business day, in IST hours.</p>
-<a class="btn" href={`${base}/contact/`}>Contact us →</a>
+
+<section><div class="wrap">
+<p class="kicker">02 — Services</p>
+<h2>Build it. Run it. Grow with it.</h2>
+<p class="lead">Six services, grouped three ways. Pick one, or let us do all three.</p>
+<ol class="numlist">
+{SERVICES.map((s,i) => (<li><span class="n">{String(i+1).padStart(2,"0")}</span><div><h3>{s.title}</h3><p>{s.group} — {s.tag}</p></div><a class="go" href={`${base}/services/${s.slug}/`}>View →</a></li>))}
+</ol>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">03 — Why Prasud</p>
+<h2>Software that works, in plain words.</h2>
+<div class="statstrip">
+<div><b>6</b><span>Service areas, one team</span></div>
+<div><b>IST</b><span>Business hours, India time</span></div>
+<div><b>3</b><span>Ways we help: Build, Run, Grow</span></div>
+<div><b>₹</b><span>Prices in rupees, quoted in writing</span></div>
+</div>
+<p style="margin-top:28px;max-width:640px">If it is slow, confusing, or breaks, it is not finished. We fix it until it works — and we explain it in plain words, no jargon in our plans, prices, or reports.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">04 — How it works</p>
+<h2>From first call to live in weeks, not months.</h2>
+<ol class="timeline">
+<li><h3>Talk</h3><p>A 30-minute call in IST hours. Tell us the problem, not the technology.</p></li>
+<li><h3>Plan</h3><p>A written plan: what we will build, what it costs, and when it is live.</p></li>
+<li><h3>Build &amp; run</h3><p>Working software in sprints, then we run it and report every month.</p></li>
+</ol>
+<p><a class="textlink" href={`${base}/process/`}>Read the full process →</a></p>
+</div></section>
+
+<div class="band"><div class="wrap">
+<div><h2 style="margin-bottom:6px">Build technology with us.</h2><p style="margin:0">Six open roles in India. Real work from day one.</p></div>
+<a class="btn" href={`${base}/careers/`}>See open roles</a>
+</div></div>
+
+<section><div class="wrap">
+<p class="kicker">05 — Questions</p>
+<h2>Quick answers.</h2>
+<dl class="dl2">
+<dt>How long does a project take?</dt><dd>Most take 8 to 16 weeks. A focused first version takes about 6 weeks.</dd>
+<dt>Who owns the code?</dt><dd>You do. The code, the accounts, and the data are in your name.</dd>
+<dt>Where are you based?</dt><dd>In India, working in IST business hours.</dd>
+<dt>How do we start?</dt><dd>One 30-minute call. Then a written plan with a price, before anything starts.</dd>
+</dl>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">06 — Contact</p>
+<h2>Ready to talk?</h2>
+<p class="lead">Tell us what you need. We reply within one business day, in IST hours.</p>
+<p><a class="btn" href={`${base}/contact/`}>Contact us</a></p>
 </div></section>
 </Base>
