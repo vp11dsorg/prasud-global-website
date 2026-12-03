@@ -3,12 +3,12 @@ export const SERVICES = [
   "slug": "product-engineering",
   "title": "Product Engineering",
   "group": "Build",
-  "tag": "Custom software, built for Indian businesses",
+  "tag": "Custom software, built for your business",
   "plain": "We design and build the software your business runs on \u2014 customer apps, internal tools, and platforms \u2014 from the first sketch to a live product your team can use every day.",
   "tech": "TypeScript, Python, Go, React, Node.js, PostgreSQL, Docker, CI/CD on AWS and Azure.",
   "who": [
    "A business replacing spreadsheets and manual work with real software",
-   "A startup in India turning an idea into a working product",
+   "A startup turning an idea into a working product",
    "A company whose old system slows the team down"
   ],
   "get": [
@@ -61,7 +61,7 @@ export const SERVICES = [
   "who": [
    "A business moving from office servers to the cloud",
    "A team whose cloud bill keeps growing without explanation",
-   "A company that needs its systems up during Indian business hours"
+   "A company that needs its systems up during business hours"
   ],
   "get": [
    "A cloud setup built as code, documented and repeatable",
@@ -160,7 +160,7 @@ export const SERVICES = [
   "title": "Cyber Defence",
   "group": "Run",
   "tag": "Keep attackers out and your business running",
-  "plain": "We protect your systems, your customer data, and your team from the attacks Indian businesses face every day \u2014 phishing, ransomware, and stolen passwords \u2014 with defences that are checked, not assumed.",
+  "plain": "We protect your systems, your customer data, and your team from the attacks businesses face every day \u2014 phishing, ransomware, and stolen passwords \u2014 with defences that are checked, not assumed.",
   "tech": "Endpoint protection, firewalls, zero-trust access, SIEM, vulnerability scanning, backups.",
   "who": [
    "A business handling customer data or payments",
@@ -212,8 +212,8 @@ export const SERVICES = [
   "title": "Digital Commerce",
   "group": "Build",
   "tag": "Sell online, from your own store",
-  "plain": "We build online stores for Indian businesses \u2014 products, payments, shipping, and orders \u2014 so you can sell to customers across India without depending on a marketplace taking a cut of every sale.",
-  "tech": "Shopify, WooCommerce, UPI and card payments, shipping integrations, analytics.",
+  "plain": "We build online stores \u2014 products, payments, shipping, and orders \u2014 so you can sell to your customers without depending on a marketplace taking a cut of every sale.",
+  "tech": "Shopify, WooCommerce, card and online payments, shipping integrations, analytics.",
   "who": [
    "A shop that wants to sell online for the first time",
    "A business selling on marketplaces that wants its own store",
@@ -221,7 +221,7 @@ export const SERVICES = [
   ],
   "get": [
    "Your own store, on your account, in your name",
-   "Products, UPI and card payments, and shipping set up",
+   "Products, payments, and shipping set up",
    "Order emails and a simple way to fulfil orders",
    "Training so your team can add products and change prices"
   ],
@@ -246,8 +246,8 @@ export const SERVICES = [
   ],
   "faqs": [
    [
-    "Can customers pay by UPI?",
-    "Yes. UPI, cards, and net banking can all be set up, in your name."
+    "What payment methods can customers use?",
+    "Cards and online payments can all be set up, in your name."
    ],
    [
     "Do we still sell on marketplaces?",
@@ -264,7 +264,7 @@ export const SERVICES = [
   "title": "Talent & Consulting",
   "group": "Grow",
   "tag": "The right people, and the right advice, when you need them",
-  "plain": "We help Indian companies find skilled technology people and make good technology decisions \u2014 what to build, what to buy, and what to fix first \u2014 without hiring a full team before you need one.",
+  "plain": "We help companies find skilled technology people and make good technology decisions \u2014 what to build, what to buy, and what to fix first \u2014 without hiring a full team before you need one.",
   "tech": "Hiring for engineering, data, cloud, and security roles; technology reviews and roadmaps.",
   "who": [
    "A company that needs engineers, data, or cloud people quickly",
