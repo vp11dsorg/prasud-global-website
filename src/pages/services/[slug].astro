@@ -8,16 +8,27 @@ const others = SERVICES.filter(x => x.slug !== s.slug).slice(0,3);
 ---
 <Base title={s.slug === 'cloud-platforms' ? `${s.title} | Prasud Technology India` : `${s.title} | Prasud Technology & Consulting India`} desc={s.tag} path={`/services/${s.slug}/`}>
 <section><div class="wrap">
-<div class="breadcrumb"><a href={`${base}/`}>Home</a> / <a href={`${base}/services/`}>Services</a> / {s.title}</div>
-<div class="label">{s.group} · Service</div><h1>{s.title}</h1>
+<div class="breadcrumb"><a href={`${base}/services/`}>← All services</a></div>
+<p class="kicker">{s.group} · Service</p><h1>{s.title}</h1>
 <p class="lead">{s.tag}</p><p>{s.plain}</p>
 <p><b>Tech we use:</b> {s.tech}</p>
-<h2>Who it is for</h2><ul class="check">{s.who.map(w => <li>{w}</li>)}</ul>
-<h2>What you get</h2><ul class="check">{s.get.map(g => <li>{g}</li>)}</ul>
-<h2>How it works</h2><div class="grid3">{s.steps.map((st,i) => (<div class="card"><h3>{i+1}. {st[0]}</h3><p>{st[1]}</p></div>))}</div>
-<h2 style="margin-top:40px">What changes the price</h2><ul class="check">{s.cost.map(c => <li>{c}</li>)}</ul>
-<h2 style="margin-top:40px">Questions</h2><div class="faq">{s.faqs.map(f => (<details><summary>{f[0]}</summary><p style="margin-top:10px">{f[1]}</p></details>))}</div>
-<p style="margin-top:32px"><a class="btn" href={`${base}/contact/`}>Talk about this service →</a></p>
-<h2 style="margin-top:48px">More services</h2><div class="grid3">{others.map(o => (<div class="card"><h3>{o.title}</h3><p>{o.tag}</p><a href={`${base}/services/${o.slug}/`}>View →</a></div>))}</div>
+<h2 style="margin-top:40px">Who this is for</h2>
+<ul class="plain">{s.who.map(w => <li>{w}</li>)}</ul>
+<h2 style="margin-top:40px">What you get</h2>
+<ol class="num">{s.get.map(g => <li>{g}</li>)}</ol>
+<h2 style="margin-top:40px">How it works</h2>
+<ol class="timeline">{s.steps.map(st => (<li><h3>{st[0]}</h3><p>{st[1]}</p></li>))}</ol>
+<h2 style="margin-top:40px">What changes the price</h2>
+<dl class="dl2">{s.cost.map((c,i) => (<div><dt>{String(i+1).padStart(2,"0")}</dt><dd>{c}</dd></div>))}</dl>
+<h2 style="margin-top:40px">Questions</h2>
+<dl class="dl2">{s.faqs.map(f => (<div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>))}</dl>
+</div></section>
+<div class="band"><div class="wrap">
+<div><h2 style="margin-bottom:6px">Talk about this service.</h2><p style="margin:0">One call, then a written plan with a price.</p></div>
+<a class="btn" href={`${base}/contact/`}>Contact us</a>
+</div></div>
+<section><div class="wrap">
+<p class="kicker">More services</p>
+<ol class="numlist">{others.map((o,i) => (<li><span class="n">{String(i+1).padStart(2,"0")}</span><div><h3>{o.title}</h3><p>{o.tag}</p></div><a class="go" href={`${base}/services/${o.slug}/`}>View →</a></li>))}</ol>
 </div></section>
 </Base>
