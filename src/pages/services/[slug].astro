@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SERVICES } from "../../data/services";
+export function getStaticPaths(){ return SERVICES.map(s => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const others = SERVICES.filter(x => x.slug !== s.slug).slice(0,3);
+---
+<Base title={s.slug === 'cloud-platforms' ? `${s.title} | Prasud Technology India` : `${s.title} | Prasud Technology & Consulting India`} desc={s.tag} path={`/services/${s.slug}/`}>
+<section><div class="wrap">
+<div class="breadcrumb"><a href={`${base}/`}>Home</a> / <a href={`${base}/services/`}>Services</a> / {s.title}</div>
+<div class="label">{s.group} · Service</div><h1>{s.title}</h1>
+<p class="lead">{s.tag}</p><p>{s.plain}</p>
+<p><b>Tech we use:</b> {s.tech}</p>
+<h2>Who it is for</h2><ul class="check">{s.who.map(w => <li>{w}</li>)}</ul>
+<h2>What you get</h2><ul class="check">{s.get.map(g => <li>{g}</li>)}</ul>
+<h2>How it works</h2><div class="grid3">{s.steps.map((st,i) => (<div class="card"><h3>{i+1}. {st[0]}</h3><p>{st[1]}</p></div>))}</div>
+<h2 style="margin-top:40px">What changes the price</h2><ul class="check">{s.cost.map(c => <li>{c}</li>)}</ul>
+<h2 style="margin-top:40px">Questions</h2><div class="faq">{s.faqs.map(f => (<details><summary>{f[0]}</summary><p style="margin-top:10px">{f[1]}</p></details>))}</div>
+<p style="margin-top:32px"><a class="btn" href={`${base}/contact/`}>Talk about this service →</a></p>
+<h2 style="margin-top:48px">More services</h2><div class="grid3">{others.map(o => (<div class="card"><h3>{o.title}</h3><p>{o.tag}</p><a href={`${base}/services/${o.slug}/`}>View →</a></div>))}</div>
+</div></section>
+</Base>
