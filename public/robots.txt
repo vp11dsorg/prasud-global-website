@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vp11dsorg.github.io/prasud-global-website/sitemap.xml
